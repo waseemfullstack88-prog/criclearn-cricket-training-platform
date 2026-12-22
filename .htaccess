@@ -1,0 +1,11 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Serve index.php for the site root
+RewriteRule ^$ index.php [L]
+
+# If the project is hosted from a subfolder like /criclearn, this keeps links working.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.php [L]
